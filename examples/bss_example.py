@@ -126,7 +126,11 @@ if __name__ == "__main__":
     # source location
     source = np.array([1, 4.5])
     room = pra.ShoeBox(
-        room_dim, fs=16000, max_order=15, materials=pra.Material(0.5775), sigma2_awgn=1e-8
+        room_dim,
+        fs=16000,
+        max_order=15,
+        materials=pra.Material(0.5775),
+        sigma2_awgn=1e-8,
     )
 
     # get signals

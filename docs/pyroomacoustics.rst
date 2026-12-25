@@ -32,7 +32,6 @@ Submodules
    pyroomacoustics.room
    pyroomacoustics.simulation
    pyroomacoustics.soundsource
-   pyroomacoustics.stft
    pyroomacoustics.sync
    pyroomacoustics.utilities
    pyroomacoustics.windows

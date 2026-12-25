@@ -29,12 +29,12 @@ from typing import Sequence
 import numpy as np
 import scipy.linalg as la
 
-from . import transform
 from . import utilities as u
 from . import windows
 from .directivities import DirectionVector, Directivity, Omnidirectional
 from .parameters import constants
 from .soundsource import build_rir_matrix
+from .transform import stft
 
 # =========================================================================
 # Free (non-class-member) functions related to beamformer design
@@ -985,7 +985,7 @@ class Beamformer(MicrophoneArray):
             analysis_win = windows.hann(self.L)
 
             # perform STFT
-            sig_stft = transform.analysis(
+            sig_stft = stft.analysis(
                 self.signals.T,
                 L=self.L,
                 hop=self.hop,
@@ -998,7 +998,7 @@ class Beamformer(MicrophoneArray):
             sig_stft_bf = np.sum(sig_stft * self.weights.conj().T, axis=2)
 
             # back to time domain
-            output = transform.synthesis(
+            output = stft.synthesis(
                 sig_stft_bf, L=self.L, hop=self.hop, zp_back=self.zpb, zp_front=self.zpf
             )
 

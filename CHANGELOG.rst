@@ -22,7 +22,10 @@ Fixed
 
 - Update the notebooks, example scripts and docstring examples that used
   removed or renamed arguments and functions (``absorption``,
-  ``compute_rir(mode=...)``, ``DirectivityPattern``, ``pra.stft``).
+  ``compute_rir(mode=...)``, ``DirectivityPattern``, ``pra.stft``,
+  ``pra.transform.analysis``).
+- Fix ``Beamformer.process(FD=True)``, which still called the removed function
+  ``transform.analysis`` and raised an ``AttributeError``.
 - Fix ``windows.blackman``, ``blackman_harris``, ``flattop``, ``bart`` and
   ``bart_hann`` returning values that differ from their documented formulas
   (and from ``scipy.signal.windows``): ``blackman`` and ``bart_hann`` normalized
