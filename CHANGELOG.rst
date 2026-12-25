@@ -20,6 +20,9 @@ Changed
 Fixed
 ~~~~~
 
+- Update the notebooks, example scripts and docstring examples that used
+  removed or renamed arguments and functions (``absorption``,
+  ``compute_rir(mode=...)``, ``DirectivityPattern``, ``pra.stft``).
 - Fix ``windows.blackman``, ``blackman_harris``, ``flattop``, ``bart`` and
   ``bart_hann`` returning values that differ from their documented formulas
   (and from ``scipy.signal.windows``): ``blackman`` and ``bart_hann`` normalized

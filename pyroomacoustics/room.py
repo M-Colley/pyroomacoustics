@@ -197,13 +197,11 @@ angle of 15 degrees.
 
     # create directivity object
     from pyroomacoustics.directivities import (
-        DirectivityPattern,
         DirectionVector,
-        CardioidFamily,
+        HyperCardioid,
     )
-    dir_obj = CardioidFamily(
+    dir_obj = HyperCardioid(
         orientation=DirectionVector(azimuth=90, colatitude=15, degrees=True),
-        pattern_enum=DirectivityPattern.HYPERCARDIOID,
     )
 
 After creating a :py:obj:`pyroomacoustics.directivities.Directivity` object, it is straightforward

@@ -5,7 +5,6 @@ from pyroomacoustics import dB
 from pyroomacoustics.directivities import (
     CardioidFamily,
     DirectionVector,
-    DirectivityPattern,
 )
 from pyroomacoustics.doa import spher2cart
 
@@ -19,12 +18,18 @@ angles = np.radians(angles)
 # plot each pattern
 fig = plt.figure()
 ax = plt.subplot(111, projection="polar")
-for pattern in DirectivityPattern:
+for name, p in [
+    ("FIGURE_EIGHT", 0),
+    ("HYPERCARDIOID", 0.25),
+    ("CARDIOID", 0.5),
+    ("SUBCARDIOID", 0.75),
+    ("OMNI", 1),
+]:
 
-    dir_obj = CardioidFamily(orientation=ORIENTATION, pattern_enum=pattern)
+    dir_obj = CardioidFamily(orientation=ORIENTATION, p=p)
     resp = dir_obj.get_response(angles, magnitude=True, degrees=False)
     resp_db = dB(np.array(resp))
-    ax.plot(angles, resp_db, label=pattern.name)
+    ax.plot(angles, resp_db, label=name)
 
 plt.legend(bbox_to_anchor=(1, 1))
 plt.ylim([LOWER_GAIN, 0])

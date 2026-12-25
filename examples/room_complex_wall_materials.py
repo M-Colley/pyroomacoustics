@@ -44,7 +44,6 @@ def makeComplexRoom(height):
 
     room = pra.Room.from_corners(
         pol,
-        absorption=None,
         fs=8000,
         t0=0.0,
         max_order=1,

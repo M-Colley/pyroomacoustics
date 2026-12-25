@@ -69,7 +69,7 @@ delay2 = 1.0
 room_dim = [4, 6]
 room1 = pra.ShoeBox(
     room_dim,
-    absorption=absorption,
+    materials=pra.Material(1.0 - (1.0 - absorption) ** 2),
     fs=Fs,
     max_order=max_order_sim,
     sigma2_awgn=sigma2_n,

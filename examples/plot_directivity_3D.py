@@ -2,16 +2,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from pyroomacoustics.directivities import (
-    CardioidFamily,
     DirectionVector,
-    DirectivityPattern,
+    HyperCardioid,
 )
 
-PATTERN = DirectivityPattern.HYPERCARDIOID
 ORIENTATION = DirectionVector(azimuth=0, colatitude=45, degrees=True)
 
 # create cardioid object
-dir_obj = CardioidFamily(orientation=ORIENTATION, pattern_enum=PATTERN)
+dir_obj = HyperCardioid(orientation=ORIENTATION)
 
 # plot
 azimuth = np.linspace(start=0, stop=360, num=361, endpoint=True)

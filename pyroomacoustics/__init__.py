@@ -36,7 +36,7 @@ Code snippets are indicated by three greater-than signs::
 
 Use the built-in ``help`` function to view a function's docstring::
 
-  >>> help(pra.stft.STFT)
+  >>> help(pra.transform.STFT)
   ... # doctest: +SKIP
 
 Available submodules
